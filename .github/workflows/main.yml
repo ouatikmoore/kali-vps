@@ -1,0 +1,16 @@
+name: Kali VPS Free
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Run Kali
+    steps:
+      - name: Setup Kali Docker
+        run: |
+          sudo apt update
+          sudo apt install docker.io -y
+          docker pull kalilinux/kali-rolling
+          docker run -it kalilinux/kali-rolling
